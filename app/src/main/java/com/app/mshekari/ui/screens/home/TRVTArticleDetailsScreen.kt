@@ -27,7 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import com.app.mshekari.ui.theme.DarkBackground
 import com.app.mshekari.ui.theme.TextSecondary
 import org.koin.androidx.compose.koinViewModel
@@ -47,7 +47,7 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import com.app.mshekari.ui.screens.splash.WarmParticles
 import com.app.mshekari.ui.theme.DarkSurface
 import com.app.mshekari.ui.theme.LightGreen

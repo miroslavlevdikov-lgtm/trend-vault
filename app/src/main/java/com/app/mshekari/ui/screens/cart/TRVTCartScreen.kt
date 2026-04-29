@@ -39,7 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import com.app.mshekari.data.local.entity.TRVTCartItemEntity
 import com.app.mshekari.ui.theme.DarkBackground
 import com.app.mshekari.ui.theme.DarkSurface
@@ -66,7 +66,7 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.window.Dialog
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import com.app.mshekari.ui.screens.splash.WarmParticles
 import com.app.mshekari.ui.theme.LightGreen
 import com.app.mshekari.ui.theme.OrangeDim
