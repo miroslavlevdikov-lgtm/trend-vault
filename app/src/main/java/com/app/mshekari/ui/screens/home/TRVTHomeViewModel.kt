@@ -26,21 +26,27 @@ class TRVTHomeViewModel : ViewModel() {
             listOf(
                 ArticleCard(
                     1,
-                    "Top 10 Energy Efficient Appliances",
-                    "Learn how to lower your electricity bill with modern tech.",
-                    "https://www.stelrad.com/wp-content/uploads/2024/08/shutterstock_2473408983-2.jpg"
+                    "5 Interior Trends Dominating 2026",
+                    "From moody tones to organic shapes, these are the looks redefining modern homes.",
+                    "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800"
                 ),
                 ArticleCard(
                     2,
-                    "Creating a Smart Kitchen",
-                    "Integrate IoT devices for a seamless cooking experience.",
-                    "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=800"
+                    "How Smart Appliances Cut Your Bills",
+                    "Connected devices are slashing energy costs. Here is what is worth investing in.",
+                    "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&q=80&w=800"
                 ),
                 ArticleCard(
                     3,
-                    "Appliance Maintenance 101",
-                    "Extend the life of your household items with these tips.",
-                    "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800"
+                    "The Minimalist Kitchen Playbook",
+                    "Strip back the clutter and let every appliance earn its place on your counter.",
+                    "https://images.unsplash.com/photo-1556909211-36987daf7b4d?auto=format&fit=crop&q=80&w=800"
+                ),
+                ArticleCard(
+                    4,
+                    "Outdoor Living Essentials",
+                    "Extend your home's comfort beyond four walls with our handpicked seasonal picks.",
+                    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&q=80&w=800"
                 )
             )
         _articles.value = dummyData

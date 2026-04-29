@@ -28,11 +28,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
+import com.app.mshekari.R
 import com.app.mshekari.ui.theme.DarkSurface
 import com.app.mshekari.ui.theme.LightGreen
 import com.app.mshekari.ui.theme.OrangeDim
@@ -214,10 +217,10 @@ fun SplashScreen(
             Spacer(Modifier.height(36.dp))
 
             Text(
-                text = "MSHEKARI",
-                fontSize = 38.sp,
+                text = "TRENDVAULT",
+                fontSize = 34.sp,
                 fontWeight = FontWeight.Black,
-                letterSpacing = 8.sp,
+                letterSpacing = 6.sp,
                 color = TextPrimary,
                 textAlign = TextAlign.Center
             )
@@ -243,7 +246,7 @@ fun SplashScreen(
             Spacer(Modifier.height(10.dp))
 
             Text(
-                text = "PREMIUM HOME GOODS",
+                text = "ELITE HOME STORE",
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Medium,
                 letterSpacing = 3.sp,
@@ -254,7 +257,7 @@ fun SplashScreen(
             Spacer(Modifier.height(4.dp))
 
             Text(
-                text = "CURATED WITH CARE",
+                text = "STYLE YOUR WORLD",
                 fontSize = 8.sp,
                 fontWeight = FontWeight.Normal,
                 letterSpacing = 2.sp,
@@ -376,36 +379,13 @@ private fun WarmMedallion(
                 )
             }
 
-            Canvas(modifier = Modifier.size(52.dp)) {
-                val w = size.width
-                val h = size.height
-                val sw = 5.dp.toPx()
-
-                val mPath = Path().apply {
-                    moveTo(w * 0.08f, h * 0.85f)
-                    lineTo(w * 0.08f, h * 0.15f)
-                    lineTo(w * 0.50f, h * 0.55f)
-                    lineTo(w * 0.92f, h * 0.15f)
-                    lineTo(w * 0.92f, h * 0.85f)
-                }
-                drawPath(
-                    path = mPath,
-                    color = PrimaryGreen.copy(alpha = 0.18f),
-                    style = Stroke(
-                        width = sw + 6.dp.toPx(),
-                        cap = StrokeCap.Round,
-                        join = StrokeJoin.Round
-                    )
-                )
-                drawPath(
-                    path = mPath,
-                    brush = Brush.linearGradient(
-                        listOf(PrimaryGreen, OrangeDim),
-                        start = Offset(0f, 0f), end = Offset(w, h)
-                    ),
-                    style = Stroke(width = sw, cap = StrokeCap.Round, join = StrokeJoin.Round)
-                )
-            }
+            Image(
+                painter = painterResource(R.drawable.icon),
+                contentDescription = null,
+                modifier = Modifier
+                    .size(72.dp)
+                    .clip(CircleShape)
+            )
         }
     }
 }

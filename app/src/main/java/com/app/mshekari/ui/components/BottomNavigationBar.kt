@@ -3,10 +3,10 @@ package com.app.mshekari.ui.components
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.List
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.ManageAccounts
+import androidx.compose.material.icons.rounded.ShoppingBag
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -53,10 +53,10 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 sealed class BottomNavItem(val route: Any, val icon: ImageVector, val label: String) {
-    object HomeNav : BottomNavItem(Home, Icons.Default.Home, "Home")
-    object CatalogNav : BottomNavItem(Catalog, Icons.Default.List, "Catalog")
-    object OrdersNav : BottomNavItem(Orders, Icons.Default.ShoppingCart, "Orders")
-    object SettingsNav : BottomNavItem(Settings, Icons.Default.Settings, "Settings")
+    object HomeNav : BottomNavItem(Home, Icons.Rounded.Home, "Home")
+    object CatalogNav : BottomNavItem(Catalog, Icons.Rounded.GridView, "Shop")
+    object OrdersNav : BottomNavItem(Orders, Icons.Rounded.ShoppingBag, "Orders")
+    object SettingsNav : BottomNavItem(Settings, Icons.Rounded.ManageAccounts, "Profile")
 }
 
 @Composable

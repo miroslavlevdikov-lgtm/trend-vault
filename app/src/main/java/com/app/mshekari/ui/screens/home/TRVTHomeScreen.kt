@@ -4,20 +4,17 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,7 +23,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -43,19 +39,19 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ArrowForward
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.draw.blur
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.style.TextOverflow
 import com.app.mshekari.ui.screens.splash.WarmParticles
 import com.app.mshekari.ui.theme.OrangeDim
 import com.app.mshekari.ui.theme.OrangeLight
@@ -94,9 +90,11 @@ fun HomeScreen(viewModel: TRVTHomeViewModel = koinViewModel(), onArticleClick: (
         animationSpec = spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow), label = "ho"
     )
 
-    Box(modifier = Modifier
-        .fillMaxSize()
-        .background(DarkBackground)) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(DarkBackground)
+    ) {
 
         Box(
             modifier = Modifier
@@ -135,7 +133,7 @@ fun HomeScreen(viewModel: TRVTHomeViewModel = koinViewModel(), onArticleClick: (
                 .padding(bottom = 32.dp)
         ) {
 
-            WarmHomeBanner(
+            VaultHomeBanner(
                 outerRot = outerRot,
                 glowPulse = glowPulse,
                 isVisible = startAnimation
@@ -153,16 +151,16 @@ fun HomeScreen(viewModel: TRVTHomeViewModel = koinViewModel(), onArticleClick: (
             ) {
                 Column {
                     Text(
-                        text = "FEATURED",
+                        text = "CURATED",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Black,
                         letterSpacing = 3.sp,
                         color = PrimaryGreen
                     )
                     Text(
-                        text = "Articles & Tips",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Black,
+                        text = "Design Insights",
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.ExtraBold,
                         color = TextPrimary
                     )
                 }
@@ -189,12 +187,12 @@ fun HomeScreen(viewModel: TRVTHomeViewModel = koinViewModel(), onArticleClick: (
 
             Spacer(Modifier.height(16.dp))
 
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = 20.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
+            Column(
+                modifier = Modifier.padding(horizontal = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                itemsIndexed(articles) { index, article ->
-                    WarmArticleItem(
+                articles.forEachIndexed { index, article ->
+                    VaultArticleCard(
                         article = article,
                         index = index,
                         isVisible = startAnimation,
@@ -207,7 +205,7 @@ fun HomeScreen(viewModel: TRVTHomeViewModel = koinViewModel(), onArticleClick: (
 }
 
 @Composable
-private fun WarmHomeBanner(outerRot: Float, glowPulse: Float, isVisible: Boolean) {
+private fun VaultHomeBanner(outerRot: Float, glowPulse: Float, isVisible: Boolean) {
     val alpha by animateFloatAsState(
         targetValue = if (isVisible) 1f else 0f,
         animationSpec = tween(800, easing = FastOutSlowInEasing), label = "ba"
@@ -229,7 +227,7 @@ private fun WarmHomeBanner(outerRot: Float, glowPulse: Float, isVisible: Boolean
             .padding(top = 52.dp)
             .height(200.dp)
             .graphicsLayer { this.alpha = alpha; translationY = offsetY }
-            .clip(RoundedCornerShape(28.dp))
+            .clip(RoundedCornerShape(24.dp))
             .background(
                 Brush.linearGradient(
                     listOf(PrimaryGreen, OrangeDim, LightGreen),
@@ -295,11 +293,11 @@ private fun WarmHomeBanner(outerRot: Float, glowPulse: Float, isVisible: Boolean
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = "MSHEKARI",
+                text = "TRENDVAULT",
                 color = Color.White,
-                fontSize = 30.sp,
+                fontSize = 28.sp,
                 fontWeight = FontWeight.Black,
-                letterSpacing = 4.sp
+                letterSpacing = 3.sp
             )
             Spacer(Modifier.height(8.dp))
             Box(
@@ -310,7 +308,7 @@ private fun WarmHomeBanner(outerRot: Float, glowPulse: Float, isVisible: Boolean
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = "Discover modern living.",
+                text = "Redefine your space.",
                 color = Color.White.copy(alpha = 0.75f),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Normal
@@ -320,7 +318,7 @@ private fun WarmHomeBanner(outerRot: Float, glowPulse: Float, isVisible: Boolean
 }
 
 @Composable
-fun WarmArticleItem(
+fun VaultArticleCard(
     article: ArticleCard,
     index: Int,
     isVisible: Boolean,
@@ -335,30 +333,22 @@ fun WarmArticleItem(
     )
     val scale by animateFloatAsState(
         targetValue = when {
-            !isVisible -> 0.85f
-            isPressed -> 0.96f
+            !isVisible -> 0.90f
+            isPressed -> 0.97f
             else -> 1f
         },
         animationSpec = spring(Spring.DampingRatioMediumBouncy),
         label = "ais$index"
     )
 
-    val inf = rememberInfiniteTransition(label = "art_sh_$index")
-    val shimmer by inf.animateFloat(
-        -1f, 2f,
-        infiniteRepeatable(tween(3800 + index * 200, easing = LinearEasing)),
-        label = "ash$index"
-    )
-
     Box(
         modifier = Modifier
-            .width(268.dp)
-            .height(260.dp)
+            .fillMaxWidth()
             .scale(scale)
             .graphicsLayer { this.alpha = alpha }
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(16.dp))
             .background(DarkSurface)
-            .border(1.dp, PrimaryGreen.copy(alpha = 0.08f), RoundedCornerShape(22.dp))
+            .border(1.dp, PrimaryGreen.copy(alpha = 0.08f), RoundedCornerShape(16.dp))
             .pointerInput(Unit) {
                 detectTapGestures(
                     onPress = { isPressed = true; tryAwaitRelease(); isPressed = false },
@@ -366,12 +356,32 @@ fun WarmArticleItem(
                 )
             }
     ) {
-        Column {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(2.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(
+                            PrimaryGreen.copy(alpha = 0.55f),
+                            OrangeDim.copy(alpha = 0.25f),
+                            Color.Transparent
+                        )
+                    )
+                )
+        )
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(140.dp)
-                    .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
+                    .size(80.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .border(1.dp, PrimaryGreen.copy(alpha = 0.12f), RoundedCornerShape(12.dp))
             ) {
                 AsyncImage(
                     model = article.imageUrl,
@@ -384,70 +394,79 @@ fun WarmArticleItem(
                         .matchParentSize()
                         .background(
                             Brush.verticalGradient(
-                                listOf(Color.Transparent, OrangeLight.copy(alpha = 0.25f))
-                            )
-                        )
-                )
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(2.dp)
-                        .background(
-                            Brush.horizontalGradient(
-                                listOf(
-                                    Color.Transparent,
-                                    PrimaryGreen.copy(alpha = 0.5f),
-                                    OrangeDim.copy(alpha = 0.3f),
-                                    Color.Transparent
-                                )
+                                listOf(Color.Transparent, OrangeLight.copy(alpha = 0.20f))
                             )
                         )
                 )
             }
 
-            Column(modifier = Modifier.padding(16.dp)) {
-                val st = shimmer.coerceIn(0f, 1f)
-                Canvas(modifier = Modifier
-                    .fillMaxWidth()
-                    .height(1.dp)) {
-                    val x = st * size.width * 1.4f - size.width * 0.2f
-                    drawRect(
-                        brush = Brush.horizontalGradient(
-                            listOf(
-                                Color.Transparent,
-                                PrimaryGreen.copy(alpha = 0.07f),
-                                Color.Transparent
-                            ),
-                            startX = x - 50f, endX = x + 50f
-                        )
-                    )
-                }
-                Spacer(Modifier.height(2.dp))
+            Spacer(Modifier.width(14.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = article.title,
-                    fontSize = 14.sp,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary,
-                    maxLines = 2
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(5.dp))
                 Text(
                     text = article.description,
-                    fontSize = 12.sp,
+                    fontSize = 11.sp,
                     color = TextSecondary.copy(alpha = 0.8f),
                     maxLines = 2,
-                    lineHeight = 18.sp
+                    overflow = TextOverflow.Ellipsis,
+                    lineHeight = 16.sp
+                )
+            }
+
+            Spacer(Modifier.width(8.dp))
+
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(PrimaryGreen.copy(alpha = 0.10f))
+                    .border(1.dp, PrimaryGreen.copy(alpha = 0.22f), CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.ArrowForward,
+                    contentDescription = null,
+                    tint = PrimaryGreen,
+                    modifier = Modifier.size(16.dp)
                 )
             }
         }
+    }
+}
 
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(12.dp)
-                .size(6.dp)
-                .clip(CircleShape)
-                .background(PrimaryGreen.copy(alpha = 0.55f))
-        )
+@Composable
+fun WarmTagStrip(modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier.padding(vertical = 8.dp),
+        horizontalArrangement = Arrangement.Center
+    ) {
+        val tags = listOf("SMART LIVING", "PREMIUM", "CURATED")
+        tags.forEachIndexed { i, tag ->
+            if (i > 0) {
+                Box(
+                    modifier = Modifier
+                        .padding(horizontal = 8.dp)
+                        .width(1.dp)
+                        .height(10.dp)
+                        .background(TextSecondary.copy(alpha = 0.25f))
+                )
+            }
+            Text(
+                text = tag,
+                fontSize = 7.sp,
+                letterSpacing = 2.sp,
+                fontWeight = FontWeight.Medium,
+                color = TextSecondary.copy(alpha = 0.45f)
+            )
+        }
     }
 }

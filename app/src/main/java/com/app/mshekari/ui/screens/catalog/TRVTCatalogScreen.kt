@@ -7,24 +7,30 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,6 +38,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.app.mshekari.data.repository.Product
 import com.app.mshekari.ui.theme.DarkBackground
@@ -44,21 +51,15 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.draw.blur
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.AsyncImage
 import com.app.mshekari.ui.screens.splash.WarmParticles
 import com.app.mshekari.ui.theme.OrangeDim
 import com.app.mshekari.ui.theme.OrangeLight
@@ -97,9 +98,11 @@ fun CatalogScreen(
         animationSpec = spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow), label = "ho"
     )
 
-    Box(modifier = Modifier
-        .fillMaxSize()
-        .background(DarkBackground)) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(DarkBackground)
+    ) {
 
         Box(
             modifier = Modifier
@@ -135,15 +138,15 @@ fun CatalogScreen(
                     .graphicsLayer { alpha = headerAlpha; translationY = headerOffset }
             ) {
                 Text(
-                    text = "CATALOG",
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.Black,
+                    text = "COLLECTION",
+                    fontSize = 30.sp,
+                    fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 5.sp,
                     color = TextPrimary
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = "BROWSE ALL PRODUCTS",
+                    text = "SHOP THE SELECTION",
                     fontSize = 10.sp,
                     letterSpacing = 3.sp,
                     fontWeight = FontWeight.Medium,
@@ -190,15 +193,13 @@ fun CatalogScreen(
 
             Spacer(Modifier.height(16.dp))
 
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
+            LazyColumn(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.weight(1f)
             ) {
                 itemsIndexed(products, key = { _, p -> p.id }) { index, product ->
-                    WarmProductCard(
+                    VaultProductCard(
                         product = product,
                         index = index,
                         isVisible = startAnimation,
@@ -243,9 +244,9 @@ fun WarmCategoryChip(
     Box(
         modifier = Modifier
             .graphicsLayer { this.alpha = alpha; scaleX = scale; scaleY = scale }
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(50))
             .background(bgColor)
-            .border(1.dp, borderColor, RoundedCornerShape(24.dp))
+            .border(1.dp, borderColor, RoundedCornerShape(50))
             .clickable(
                 indication = null,
                 interactionSource = remember { MutableInteractionSource() }
@@ -264,57 +265,58 @@ fun WarmCategoryChip(
 }
 
 @Composable
-fun WarmProductCard(
+fun VaultProductCard(
     product: Product,
     index: Int,
     isVisible: Boolean,
     onClick: () -> Unit
 ) {
-    var isPressed by remember { mutableStateOf(false) }
-
     val alpha by animateFloatAsState(
         targetValue = if (isVisible) 1f else 0f,
-        animationSpec = tween(600, delayMillis = 200 + index * 55),
-        label = "pca$index"
+        animationSpec = tween(500, delayMillis = 160 + index * 45),
+        label = "vpa$index"
     )
-    val scale by animateFloatAsState(
-        targetValue = when {
-            !isVisible -> 0.85f
-            isPressed -> 0.95f
-            else -> 1f
-        },
-        animationSpec = spring(Spring.DampingRatioMediumBouncy),
-        label = "pcs$index"
-    )
-
-    val inf = rememberInfiniteTransition(label = "pc_sh_$index")
-    val shimmer by inf.animateFloat(
-        -1f, 2f,
-        infiniteRepeatable(tween(3800 + index * 180, easing = LinearEasing)),
-        label = "pcsh$index"
+    val offsetY by animateFloatAsState(
+        targetValue = if (isVisible) 0f else 18f,
+        animationSpec = spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow),
+        label = "vpo$index"
     )
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(260.dp)
-            .graphicsLayer { this.alpha = alpha; scaleX = scale; scaleY = scale }
-            .clip(RoundedCornerShape(18.dp))
+            .graphicsLayer { this.alpha = alpha; translationY = offsetY }
+            .clip(RoundedCornerShape(16.dp))
             .background(DarkSurface)
-            .border(1.dp, PrimaryGreen.copy(alpha = 0.07f), RoundedCornerShape(18.dp))
-            .pointerInput(Unit) {
-                detectTapGestures(
-                    onPress = { isPressed = true; tryAwaitRelease(); isPressed = false },
-                    onTap = { onClick() }
-                )
-            }
+            .border(1.dp, PrimaryGreen.copy(alpha = 0.08f), RoundedCornerShape(16.dp))
+            .clickable { onClick() }
     ) {
-        Column {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(2.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(
+                            PrimaryGreen.copy(alpha = 0.55f),
+                            OrangeDim.copy(alpha = 0.25f),
+                            Color.Transparent
+                        )
+                    )
+                )
+        )
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(150.dp)
-                    .clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp))
+                    .size(90.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .border(1.dp, PrimaryGreen.copy(alpha = 0.12f), RoundedCornerShape(12.dp))
             ) {
                 AsyncImage(
                     model = product.imageUrl,
@@ -327,59 +329,29 @@ fun WarmProductCard(
                         .matchParentSize()
                         .background(
                             Brush.verticalGradient(
-                                listOf(Color.Transparent, OrangeLight.copy(alpha = 0.22f))
-                            )
-                        )
-                )
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(2.dp)
-                        .background(
-                            Brush.horizontalGradient(
-                                listOf(
-                                    Color.Transparent,
-                                    PrimaryGreen.copy(alpha = 0.45f),
-                                    OrangeDim.copy(alpha = 0.25f),
-                                    Color.Transparent
-                                )
+                                listOf(Color.Transparent, OrangeLight.copy(alpha = 0.18f))
                             )
                         )
                 )
             }
 
-            Column(modifier = Modifier.padding(10.dp)) {
-                val st = shimmer.coerceIn(0f, 1f)
-                Canvas(modifier = Modifier
-                    .fillMaxWidth()
-                    .height(1.dp)) {
-                    val x = st * size.width * 1.4f - size.width * 0.2f
-                    drawRect(
-                        brush = Brush.horizontalGradient(
-                            listOf(
-                                Color.Transparent,
-                                PrimaryGreen.copy(alpha = 0.07f),
-                                Color.Transparent
-                            ),
-                            startX = x - 40f, endX = x + 40f
-                        )
-                    )
-                }
-                Spacer(Modifier.height(2.dp))
+            Spacer(Modifier.width(14.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = product.name,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
-                Spacer(Modifier.height(2.dp))
+                Spacer(Modifier.height(4.dp))
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(PrimaryGreen.copy(alpha = 0.08f))
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(PrimaryGreen.copy(alpha = 0.09f))
+                        .padding(horizontal = 7.dp, vertical = 2.dp)
                 ) {
                     Text(
                         text = product.category.uppercase(),
@@ -389,58 +361,62 @@ fun WarmProductCard(
                         color = PrimaryGreen.copy(alpha = 0.8f)
                     )
                 }
-                Spacer(Modifier.height(8.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "$${product.price}",
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Black,
-                        letterSpacing = 0.3.sp,
-                        color = PrimaryGreen
-                    )
-                    Box(
-                        modifier = Modifier
-                            .size(24.dp)
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(PrimaryGreen.copy(alpha = 0.10f))
-                            .border(
-                                1.dp,
-                                PrimaryGreen.copy(alpha = 0.22f),
-                                RoundedCornerShape(6.dp)
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Canvas(modifier = Modifier.size(10.dp)) {
-                            val sw = 1.5.dp.toPx()
-                            drawLine(
-                                color = PrimaryGreen,
-                                start = Offset(size.width * 0.2f, size.height * 0.5f),
-                                end = Offset(size.width * 0.8f, size.height * 0.5f),
-                                strokeWidth = sw,
-                                cap = StrokeCap.Round
-                            )
-                            drawLine(
-                                color = PrimaryGreen,
-                                start = Offset(size.width * 0.55f, size.height * 0.2f),
-                                end = Offset(size.width * 0.8f, size.height * 0.5f),
-                                strokeWidth = sw,
-                                cap = StrokeCap.Round
-                            )
-                            drawLine(
-                                color = PrimaryGreen,
-                                start = Offset(size.width * 0.55f, size.height * 0.8f),
-                                end = Offset(size.width * 0.8f, size.height * 0.5f),
-                                strokeWidth = sw,
-                                cap = StrokeCap.Round
-                            )
-                        }
-                    }
-                }
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = "$${product.price}",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 0.3.sp,
+                    color = PrimaryGreen
+                )
+            }
+
+            Box(
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .background(PrimaryGreen.copy(alpha = 0.10f))
+                    .border(1.dp, PrimaryGreen.copy(alpha = 0.22f), CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.ChevronRight,
+                    contentDescription = null,
+                    tint = PrimaryGreen,
+                    modifier = Modifier.size(20.dp)
+                )
             }
         }
+    }
+}
+
+@Composable
+fun WarmSectionLabel(title: String, isVisible: Boolean, delay: Int = 0) {
+    val alpha by animateFloatAsState(
+        targetValue = if (isVisible) 1f else 0f,
+        animationSpec = tween(500, delayMillis = delay),
+        label = "wsl_$title"
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer { this.alpha = alpha },
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .width(3.dp)
+                .height(16.dp)
+                .clip(RoundedCornerShape(2.dp))
+                .background(PrimaryGreen)
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = title,
+            fontSize = 10.sp,
+            letterSpacing = 2.5.sp,
+            fontWeight = FontWeight.ExtraBold,
+            color = TextSecondary.copy(alpha = 0.75f)
+        )
     }
 }

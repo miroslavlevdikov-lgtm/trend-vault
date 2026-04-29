@@ -15,18 +15,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.outlined.Inventory2
+import androidx.compose.material.icons.outlined.LocalShipping
+import androidx.compose.material.icons.outlined.ShoppingBag
+import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -45,6 +41,7 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.draw.blur
@@ -79,19 +76,24 @@ data class OnboardingPage(val title: String, val description: String, val icon: 
 fun OnboardingScreen(onFinish: () -> Unit, viewModel: TRVTOnboardingViewModel = koinViewModel()) {
     val pages = listOf(
         OnboardingPage(
-            title = "Modern Home Appliances",
-            description = "Discover the latest and most advanced appliances to elevate your living space.",
-            icon = androidx.compose.material.icons.Icons.Default.Search
+            title = "Discover TrendVault",
+            description = "Thousands of premium home goods curated by our design experts, all in one place.",
+            icon = Icons.Outlined.ShoppingBag
         ),
         OnboardingPage(
-            title = "Smart Household Tech",
-            description = "Control everything from the comfort of your palm with seamless integration.",
-            icon = androidx.compose.material.icons.Icons.Default.Build
+            title = "Expert Curation",
+            description = "Every product hand-picked by specialists who know quality from gimmick.",
+            icon = Icons.Outlined.Verified
         ),
         OnboardingPage(
-            title = "Energy Efficiency Tips",
-            description = "Save power and protect the environment with our top-rated eco-friendly devices.",
-            icon = androidx.compose.material.icons.Icons.Default.Info
+            title = "Reserve with One Tap",
+            description = "Add favourites to your cart and confirm a reservation in seconds.",
+            icon = Icons.Outlined.Inventory2
+        ),
+        OnboardingPage(
+            title = "Track Your Order",
+            description = "Know exactly when your purchase arrives, from warehouse to doorstep.",
+            icon = Icons.Outlined.LocalShipping
         )
     )
 
@@ -120,9 +122,11 @@ fun OnboardingScreen(onFinish: () -> Unit, viewModel: TRVTOnboardingViewModel = 
         -1f, 2f, infiniteRepeatable(tween(3000, easing = LinearEasing)), label = "sn"
     )
 
-    Box(modifier = Modifier
-        .fillMaxSize()
-        .background(DarkBackground)) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(DarkBackground)
+    ) {
 
         Box(
             modifier = Modifier
@@ -165,7 +169,7 @@ fun OnboardingScreen(onFinish: () -> Unit, viewModel: TRVTOnboardingViewModel = 
             ) { pageIndex ->
                 val offset =
                     (pagerState.currentPage - pageIndex) + pagerState.currentPageOffsetFraction
-                WarmPageContent(
+                VaultPageContent(
                     page = pages[pageIndex],
                     pageOffset = offset,
                     outerRot = outerRot,
@@ -178,20 +182,22 @@ fun OnboardingScreen(onFinish: () -> Unit, viewModel: TRVTOnboardingViewModel = 
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-                    .background(DarkSurface.copy(alpha = 0.85f))
+                    .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                    .background(DarkSurface.copy(alpha = 0.92f))
                     .border(
                         1.dp,
                         Brush.verticalGradient(
                             listOf(PrimaryGreen.copy(alpha = 0.18f), Color.Transparent)
                         ),
-                        RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+                        RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
                     )
             ) {
                 val st = shimmerNav.coerceIn(0f, 1f)
-                Canvas(modifier = Modifier
-                    .fillMaxWidth()
-                    .height(1.dp)) {
+                Canvas(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(1.dp)
+                ) {
                     val x = st * size.width * 1.4f - size.width * 0.2f
                     drawRect(
                         brush = Brush.horizontalGradient(
@@ -212,24 +218,24 @@ fun OnboardingScreen(onFinish: () -> Unit, viewModel: TRVTOnboardingViewModel = 
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    WarmPillIndicators(
+                    VaultDotIndicators(
                         pageCount = pages.size,
                         currentPage = pagerState.currentPage
                     )
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (pagerState.currentPage < pages.size - 1) {
-                            WarmGhostButton("SKIP") {
+                            VaultGhostButton("SKIP") {
                                 viewModel.completeOnboarding(); onFinish()
                             }
                             Spacer(Modifier.width(12.dp))
-                            WarmFilledButton("NEXT") {
+                            VaultFilledButton("NEXT") {
                                 coroutineScope.launch {
                                     pagerState.animateScrollToPage(pagerState.currentPage + 1)
                                 }
                             }
                         } else {
-                            WarmFilledButton("GET STARTED") {
+                            VaultFilledButton("LET'S GO") {
                                 viewModel.completeOnboarding(); onFinish()
                             }
                         }
@@ -241,7 +247,7 @@ fun OnboardingScreen(onFinish: () -> Unit, viewModel: TRVTOnboardingViewModel = 
 }
 
 @Composable
-fun WarmPageContent(
+fun VaultPageContent(
     page: OnboardingPage,
     pageOffset: Float,
     outerRot: Float,
@@ -256,7 +262,7 @@ fun WarmPageContent(
         animationSpec = tween(500), label = "pa"
     )
     val scale by animateFloatAsState(
-        targetValue = if (started) 1f else 0.75f,
+        targetValue = if (started) 1f else 0.80f,
         animationSpec = spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow), label = "ps"
     )
     val slideY by animateFloatAsState(
@@ -317,9 +323,11 @@ fun WarmPageContent(
                     )
             )
 
-            Canvas(modifier = Modifier
-                .size(190.dp)
-                .rotate(outerRot)) {
+            Canvas(
+                modifier = Modifier
+                    .size(190.dp)
+                    .rotate(outerRot)
+            ) {
                 val r = size.minDimension / 2f - 2.dp.toPx()
                 for (i in 0 until 30) {
                     val angle = Math.toRadians(i * 12.0).toFloat()
@@ -332,9 +340,11 @@ fun WarmPageContent(
                     )
                 }
             }
-            Canvas(modifier = Modifier
-                .size(150.dp)
-                .rotate(innerRot)) {
+            Canvas(
+                modifier = Modifier
+                    .size(150.dp)
+                    .rotate(innerRot)
+            ) {
                 drawCircle(
                     color = OrangeDim.copy(alpha = 0.18f),
                     radius = size.minDimension / 2f,
@@ -409,8 +419,8 @@ fun WarmPageContent(
 
         Text(
             text = page.title.uppercase(),
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Black,
+            fontSize = 22.sp,
+            fontWeight = FontWeight.ExtraBold,
             letterSpacing = 1.5.sp,
             color = TextPrimary,
             textAlign = TextAlign.Center,
@@ -451,46 +461,44 @@ fun WarmPageContent(
 }
 
 @Composable
-private fun WarmPillIndicators(pageCount: Int, currentPage: Int) {
+private fun VaultDotIndicators(pageCount: Int, currentPage: Int) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         repeat(pageCount) { i ->
             val selected = currentPage == i
-            val width by animateDpAsState(
-                targetValue = if (selected) 32.dp else 8.dp,
+            val size by animateDpAsState(
+                targetValue = if (selected) 10.dp else 6.dp,
                 animationSpec = spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium),
-                label = "pw_$i"
+                label = "ds_$i"
             )
             val color by animateColorAsState(
                 targetValue = if (selected) PrimaryGreen else TextSecondary.copy(alpha = 0.25f),
                 animationSpec = tween(260),
-                label = "pc_$i"
+                label = "dc_$i"
             )
             Box(
                 modifier = Modifier
-                    .width(width)
-                    .height(4.dp)
-                    .clip(RoundedCornerShape(2.dp))
+                    .size(size)
+                    .clip(RoundedCornerShape(50))
                     .background(color)
             )
         }
     }
 }
 
-
 @Composable
-private fun WarmFilledButton(label: String, onClick: () -> Unit) {
+private fun VaultFilledButton(label: String, onClick: () -> Unit) {
     var pressed by remember { mutableStateOf(false) }
     val scale by animateFloatAsState(
         targetValue = if (pressed) 0.95f else 1f,
         animationSpec = spring(Spring.DampingRatioMediumBouncy),
-        label = "wfbs"
+        label = "vfbs"
     )
-    val inf = rememberInfiniteTransition(label = "wfb_sh")
+    val inf = rememberInfiniteTransition(label = "vfb_sh")
     val shimmer by inf.animateFloat(
-        -1f, 2f, infiniteRepeatable(tween(2400, easing = LinearEasing)), label = "wfsh"
+        -1f, 2f, infiniteRepeatable(tween(2400, easing = LinearEasing)), label = "vfsh"
     )
 
     Box(
@@ -498,7 +506,7 @@ private fun WarmFilledButton(label: String, onClick: () -> Unit) {
             .height(46.dp)
             .defaultMinSize(minWidth = 120.dp)
             .scale(scale)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(50))
             .background(
                 Brush.horizontalGradient(listOf(PrimaryGreen, OrangeDim))
             )
@@ -531,7 +539,7 @@ private fun WarmFilledButton(label: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun WarmGhostButton(label: String, onClick: () -> Unit) {
+private fun VaultGhostButton(label: String, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(10.dp))

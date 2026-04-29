@@ -11,23 +11,33 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 private val ColorScheme =
-        lightColorScheme(
-                primary = PrimaryGreen,
-                secondary = LightGreen,
-                background = DarkBackground,
-                surface = DarkSurface,
-                onPrimary = Color.White,
-                onSecondary = Color.Black,
-                onBackground = TextPrimary,
-                onSurface = TextPrimary,
-                error = ErrorRed
-        )
+    lightColorScheme(
+        primary = PrimaryGreen,
+        onPrimary = Color.White,
+        primaryContainer = PrimaryContainer,
+        onPrimaryContainer = OnPrimaryContainer,
+        secondary = LightGreen,
+        onSecondary = Color.White,
+        secondaryContainer = OrangeLight,
+        onSecondaryContainer = OnPrimaryContainer,
+        tertiary = OrangeDim,
+        onTertiary = Color.White,
+        background = DarkBackground,
+        onBackground = TextPrimary,
+        surface = DarkSurface,
+        onSurface = TextPrimary,
+        surfaceVariant = SurfaceVariantColor,
+        onSurfaceVariant = OnSurfaceVariantColor,
+        outline = OutlineColor,
+        error = ErrorRed,
+        onError = Color.White,
+    )
 
 @Composable
 fun MSHEKARITheme(
-        darkTheme: Boolean = false,
-        dynamicColor: Boolean = false,
-        content: @Composable () -> Unit
+    darkTheme: Boolean = false,
+    dynamicColor: Boolean = false,
+    content: @Composable () -> Unit
 ) {
     val colorScheme = ColorScheme
     val view = LocalView.current
